@@ -1,0 +1,28 @@
+name: Actualizar programación
+
+# Dos veces al día baja la guía de TV gratuita (EPG dobleM), se queda con los canales de la app
+# y guarda programas.json, que es lo que lee ¿Qué veo TV?
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"     # 5:17 hora de España (invierno)
+    - cron: "17 14 * * *"    # 15:17 hora de España (invierno)
+
+permissions:
+  contents: write
+
+jobs:
+  guia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar la guía
+        run: curl -fsSL --retry 3 https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv.xml -o /tmp/guiatv.xml
+      - name: Convertirla
+        run: python3 scripts/guia.py /tmp/guiatv.xml programas.json 3 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Guardar si ha cambiado
+        run: |
+          git config user.name "robot-guia"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add programas.json
+          git diff --cached --quiet && echo "Sin cambios" || { git commit -m "Programación actualizada $(TZ=Europe/Madrid date '+%d/%m %H:%M')"; git push; }
