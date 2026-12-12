@@ -18,7 +18,16 @@ CANALES = {
  'TV Canaria':'TV Canaria','Atlántico TV':'Atlántico TV','Mírame TV':'Mírame TV','CMM':'CMM TV','TPA7':'TPA7 Asturias','TPA8':'TPA8 Asturias',
  'IB3':'IB3 TV Illes Balears','Canal Extremadura':'Canal Extremadura','La 7 RM':'La 7 Murcia','À Punt':'À Punt','La 7 CyLTV':'La 7 CyL',
  'La 7 Rioja':'La 7 Rioja','Navarra TV 1':'Navarra TV','Navarra TV 2':'Navarra TV 2','RTVCE':'Radio Televisión Ceuta','RTVM':'TV Melilla','Aragón TV':'Aragón TV',
+ # canales de deporte de pago (Movistar Plus+ y DAZN): así salen los partidos con su canal y hora reales
+ 'M+ LaLiga':'M+ LaLiga HD','M+ LaLiga 2':'M+ LaLiga 2 HD','DAZN LaLiga':'DAZN LaLiga HD','DAZN LaLiga 2':'DAZN LaLiga 2 HD',
+ 'LaLiga TV Hypermotion':'LaLiga TV Hypermotion HD','LaLiga TV Hypermotion 2':'LaLiga TV Hypermotion 2',
+ 'M+ Liga de Campeones':'M+ Liga de Campeones HD','M+ Liga de Campeones 2':'M+ Liga de Campeones 2 HD','M+ Liga de Campeones 3':'M+ Liga de Campeones 3 HD',
+ 'M+ Deportes':'M+ Deportes HD','M+ Deportes 2':'M+ Deportes 2 HD','M+ Vamos':'M+ Vamos HD','DAZN 1':'DAZN 1 HD','DAZN 2':'DAZN 2 HD',
 }
+# los canales de deporte se guardan más días, para ver los partidos con antelación
+DEPORTE = {'M+ LaLiga','M+ LaLiga 2','DAZN LaLiga','DAZN LaLiga 2','LaLiga TV Hypermotion','LaLiga TV Hypermotion 2','M+ Liga de Campeones',
+ 'M+ Liga de Campeones 2','M+ Liga de Campeones 3','M+ Deportes','M+ Deportes 2','M+ Vamos','DAZN 1','DAZN 2'}
+DIAS_DEPORTE = 7
 TIPOS = [('Películas',('cine','película','pelicula','film')),('Series',('serie',)),
          ('Noticias',('informaci','informativ','noticia','meteorolog','actualitat')),
          ('Deportes',('deporte','sport','fútbol','futbol','football','desport','baloncesto','tenis','motor - ','ciclismo')),
@@ -49,7 +58,8 @@ def main(src, dst, dias=3):
         if c:
             s, e = hora(el.get('start')), hora(el.get('stop'))
             titulo = (el.findtext('title') or '').strip()
-            if e > ahora and s < fin and titulo and (e - s).total_seconds() >= 300:
+            tope = ahora + dt.timedelta(days=max(dias, DIAS_DEPORTE)) if c in DEPORTE else fin
+            if e > ahora and s < tope and titulo and (e - s).total_seconds() >= 300:
                 tipo, estilo = clasifica(el.findtext('desc'))
                 out.append([titulo, c, int(s.timestamp() // 60), int((e - s).total_seconds() // 60), tipo, estilo])
         el.clear()
