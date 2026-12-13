@@ -1,12 +1,12 @@
 name: Actualizar programación
 
-# Dos veces al día baja la guía de TV gratuita (EPG dobleM), se queda con los canales de la app
+# Cada 4 horas baja la guía de TV gratuita (EPG dobleM), se queda con los canales de la app
 # y guarda programas.json, que es lo que lee ¿Qué veo TV?
+# (GitHub a veces retrasa o se salta las ejecuciones programadas; con varias al día no pasa nada si falla alguna)
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 4 * * *"     # 5:17 hora de España (invierno)
-    - cron: "17 14 * * *"    # 15:17 hora de España (invierno)
+    - cron: "37 1,5,9,13,17,21 * * *"   # 2:37, 6:37, 10:37, 14:37, 18:37 y 22:37 hora de España (invierno)
 
 permissions:
   contents: write
