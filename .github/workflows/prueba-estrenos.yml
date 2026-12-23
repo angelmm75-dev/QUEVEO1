@@ -1,0 +1,21 @@
+name: Prueba de estrenos (TVmaze)
+# Solo en la rama prueba-estrenos: baja la lista pública de próximos episodios de TVmaze (CC BY-SA 4.0)
+# y guarda los próximos 90 días en estrenos-prueba.json. No toca la guía ni la rama main.
+on:
+  push:
+    branches: [prueba-estrenos]
+    paths: ['.github/workflows/prueba-estrenos.yml', 'estrenos_prueba.py']
+permissions:
+  contents: write
+jobs:
+  estrenos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL -A "QueVeoTV-prueba (github.com/angelmm75-dev/QUEVEO1)" https://api.tvmaze.com/schedule/full -o /tmp/full.json
+          python3 estrenos_prueba.py /tmp/full.json estrenos-prueba.json
+          git config user.name "robot-estrenos"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add estrenos-prueba.json
+          git commit -m "Estrenos de TVmaze (prueba)" && git push
