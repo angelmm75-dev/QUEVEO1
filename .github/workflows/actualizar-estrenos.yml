@@ -1,0 +1,30 @@
+name: Actualizar estrenos
+
+# Una vez al día baja los próximos episodios de TVmaze (gratis, licencia CC BY-SA 4.0), se queda con los estrenos
+# de las plataformas de España y guarda estrenos.json, que es lo que lee la pestaña «Estrenos» de ¿Qué veo TV?
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * *"   # 6:17 hora de España (invierno)
+  push:
+    branches: [main]
+    paths: ['scripts/estrenos*', '.github/workflows/actualizar-estrenos.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  estrenos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar los próximos episodios
+        run: curl -fsSL --retry 3 -A "QueVeoTV (github.com/angelmm75-dev/QUEVEO1)" https://api.tvmaze.com/schedule/full -o /tmp/full.json
+      - name: Quedarse con los estrenos
+        run: python3 scripts/estrenos.py /tmp/full.json estrenos.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Guardar si ha cambiado
+        run: |
+          git config user.name "robot-estrenos"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add estrenos.json
+          git diff --cached --quiet && echo "Sin cambios" || { git commit -m "Estrenos actualizados $(TZ=Europe/Madrid date '+%d/%m %H:%M')"; git pull --rebase; git push; }
