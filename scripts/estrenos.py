@@ -9,7 +9,7 @@ import sys, json, os, datetime as dt
 from zoneinfo import ZoneInfo
 
 ES = ZoneInfo('Europe/Madrid')
-PLAT = {'Netflix': 'Netflix', 'Prime Video': 'Prime Video', 'Disney+': 'Disney+', 'HBO Max': 'HBO Max', 'Apple TV': 'Apple TV+',
+PLAT = {'Netflix': 'Netflix', 'Prime Video': 'Prime Video', 'Disney+': 'Disney+', 'HBO Max': 'HBO Max', 'Apple TV': 'Apple TV',
         'SkyShowtime': 'SkyShowtime', 'Movistar Plus+': 'Movistar Plus+', 'Filmin': 'Filmin'}
 TIPO = {'Scripted': 'Serie', 'Animation': 'Serie de animación', 'Documentary': 'Documental'}
 DIAS, MINIMO = 60, 5
