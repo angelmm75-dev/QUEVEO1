@@ -1,14 +1,8 @@
 {
- "generado": "2026-12-25T12:16Z",
+ "generado": "2026-12-26T11:42Z",
  "fuente": "TVmaze (https://www.tvmaze.com)",
  "licencia": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
  "estrenos": [
-  {
-   "t": "Harry Potter",
-   "p": "HBO Max",
-   "f": "2026-12-25",
-   "g": "Serie"
-  },
   {
    "t": "Åremorden · T2",
    "p": "Netflix",
@@ -217,6 +211,18 @@
    "t": "Presunto inocente · T2",
    "p": "Apple TV",
    "f": "2027-02-19",
+   "g": "Serie"
+  },
+  {
+   "t": "Ballard · T2",
+   "p": "Prime Video",
+   "f": "2027-02-24",
+   "g": "Serie"
+  },
+  {
+   "t": "KRANK Berlin · T2",
+   "p": "Apple TV",
+   "f": "2027-02-24",
    "g": "Serie"
   }
  ]
