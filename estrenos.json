@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-29T13:33Z",
+ "generado": "2026-12-30T12:52Z",
  "fuente": "TVmaze (https://www.tvmaze.com)",
  "licencia": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
  "estrenos": [
@@ -211,6 +211,12 @@
    "t": "KRANK Berlin · T2",
    "p": "Apple TV",
    "f": "2027-02-24",
+   "g": "Serie"
+  },
+  {
+   "t": "DONOR",
+   "p": "Netflix",
+   "f": "2027-02-25",
    "g": "Serie"
   },
   {
