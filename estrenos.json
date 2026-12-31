@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-30T12:52Z",
+ "generado": "2026-12-31T13:08Z",
  "fuente": "TVmaze (https://www.tvmaze.com)",
  "licencia": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
  "estrenos": [
@@ -121,6 +121,12 @@
    "t": "Neuromante",
    "p": "Apple TV",
    "f": "2027-01-22",
+   "g": "Serie"
+  },
+  {
+   "t": "Pax Massilia · T3",
+   "p": "Netflix",
+   "f": "2027-01-27",
    "g": "Serie"
   },
   {
