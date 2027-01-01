@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-31T13:08Z",
+ "generado": "2027-01-01T13:41Z",
  "fuente": "TVmaze (https://www.tvmaze.com)",
  "licencia": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
  "estrenos": [
@@ -139,6 +139,12 @@
    "t": "Free Bert · T2",
    "p": "Netflix",
    "f": "2027-01-28",
+   "g": "Serie"
+  },
+  {
+   "t": "Night Tales Club",
+   "p": "Disney+",
+   "f": "2027-01-29",
    "g": "Serie"
   },
   {
