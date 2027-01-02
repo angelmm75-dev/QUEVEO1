@@ -1,20 +1,8 @@
 {
- "generado": "2027-01-01T13:41Z",
+ "generado": "2027-01-02T12:16Z",
  "fuente": "TVmaze (https://www.tvmaze.com)",
  "licencia": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
  "estrenos": [
-  {
-   "t": "Animal · T2",
-   "p": "Netflix",
-   "f": "2027-01-01",
-   "g": "Serie"
-  },
-  {
-   "t": "El gemelo",
-   "p": "Netflix",
-   "f": "2027-01-01",
-   "g": "Serie"
-  },
   {
    "t": "El cadáver de la mansión",
    "p": "Netflix",
@@ -235,6 +223,12 @@
    "t": "Les brumes",
    "p": "Netflix",
    "f": "2027-02-25",
+   "g": "Serie"
+  },
+  {
+   "t": "Vought Rising",
+   "p": "Prime Video",
+   "f": "2027-03-03",
    "g": "Serie"
   }
  ]
